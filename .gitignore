@@ -3,3 +3,10 @@
 *.zip
 data/
 .DS_Store
+
+# Generated SQLite databases (rebuild via Python scripts)
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc

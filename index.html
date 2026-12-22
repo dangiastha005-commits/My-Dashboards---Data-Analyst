@@ -1,11 +1,104 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Data Analytics Dashboards</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data Analytics Dashboards Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font-family:Arial,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#16212b}a{color:#1b4f9c;font-weight:bold}li{margin:12px 0}</style></head>
-<body><h1>Data Analytics Dashboards</h1>
-<p>Three story-driven dashboards built with Python (Pandas), HTML, CSS and JavaScript.</p>
-<ul>
-<li><a href="dashboards/retail_dashboard.html">Retail Sales Performance</a><br>1,000 transactions</li>
-<li><a href="dashboards/insurance_dashboard.html">Medical Insurance Cost Analysis</a><br>1,338 records</li>
-<li><a href="dashboards/air_quality_dashboard.html">India Air Quality 1987&ndash;2015</a><br>435,742 readings</li>
-</ul></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surf:#fff;--ink:#142230;--mute:#586878;--line:#d8e0e8;--a:#0e7490;--excel:#166534;--py:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1720;--surf:#16222e;--ink:#e7eef4;--mute:#9ab0c2;--line:#283a4a;--a:#38bdf8;--excel:#4ade80;--py:#60a5fa;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;font-weight:800;margin:0 0 10px;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:1.05rem;margin:0 0 36px;max-width:66ch}
+h2{font-size:1.25rem;font-weight:800;margin:36px 0 14px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--a);transform:translateY(-2px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--py);letter-spacing:.02em}
+.tag.excel{color:var(--excel)}
+.tag.story{color:var(--a)}
+.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.25}
+.card p{margin:0 0 14px;color:var(--mute);font-size:.9rem;flex:1}
+.meta{font-size:.82rem;font-weight:700;color:var(--a)}
+.links{margin-top:10px;font-size:.82rem;color:var(--mute)}
+.links a{color:var(--a);font-weight:600;text-decoration:none;margin-right:12px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+footer a{color:var(--a);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Data Analytics Dashboards</h1>
+  <p class="lead">Six end-to-end portfolio projects combining Python, SQL, Excel, and story-driven dashboards—each built to turn raw datasets into concise business decisions.</p>
+
+  <h2>End-to-End Projects (Python, Excel &amp; SQL · Kaggle)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="tags"><span class="tag">PYTHON + SQL</span><span class="tag">KAGGLE</span></div>
+      <h3><a href="dashboards/telco_churn_dashboard.html" style="text-decoration:none;color:inherit">Telco Customer Churn</a></h3>
+      <p>7,043 subscribers modeled across 3 normalized SQL tables. Month-to-month contracts drive 86.9% of $139.1K lost MRR; Fiber + no Tech Support churns at 49.4%.</p>
+      <div class="links">
+        <a href="dashboards/telco_churn_dashboard.html">Dashboard &rarr;</a>
+        <a href="projects/01_telco_churn_python_sql/queries.sql">SQL</a>
+        <a href="projects/01_telco_churn_python_sql/analysis.py">Python</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">PYTHON + SQL</span><span class="tag">KAGGLE</span></div>
+      <h3><a href="dashboards/netflix_catalog_dashboard.html" style="text-decoration:none;color:inherit">Netflix Catalog Strategy</a></h3>
+      <p>7,787 titles normalized into genre and country bridge tables. Tracks growth YoY via LAG(), TV share rising to 34.7%, and 45.3% mature rating mix.</p>
+      <div class="links">
+        <a href="dashboards/netflix_catalog_dashboard.html">Dashboard &rarr;</a>
+        <a href="projects/02_netflix_catalog_python_sql/queries.sql">SQL</a>
+        <a href="projects/02_netflix_catalog_python_sql/analysis.py">Python</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag excel">EXCEL + SQL</span><span class="tag excel">KAGGLE</span></div>
+      <h3><a href="dashboards/superstore_excel_sql_dashboard.html" style="text-decoration:none;color:inherit">Superstore Sales &amp; Profit</a></h3>
+      <p>9,994 orders ($2.30M sales) analyzed in SQLite and a live Excel workbook with SUMIFS formulas and native charts. Discounts &gt;20% wipe out $135.4K in profit.</p>
+      <div class="links">
+        <a href="dashboards/superstore_excel_sql_dashboard.html">Dashboard &rarr;</a>
+        <a href="projects/03_superstore_excel_sql/superstore_dashboard.xlsx">.xlsx</a>
+        <a href="projects/03_superstore_excel_sql/queries.sql">SQL</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Exploratory Story Dashboards</h2>
+  <div class="grid">
+    <a class="card" href="dashboards/retail_dashboard.html">
+      <div class="tags"><span class="tag story">STORY DASHBOARD</span></div>
+      <h3>Retail Sales Performance (2023)</h3>
+      <p>1,000 transactions across Beauty, Clothing, and Electronics. Premium items are 40% of sales yet 88% of revenue.</p>
+      <span class="meta">Open dashboard &rarr;</span>
+    </a>
+
+    <a class="card" href="dashboards/insurance_dashboard.html">
+      <div class="tags"><span class="tag story">STORY DASHBOARD</span></div>
+      <h3>Medical Insurance Cost Analysis</h3>
+      <p>1,338 records exploring cost drivers. Smokers are 20.5% of people but 49.5% of charges (~3.8&times; non-smokers).</p>
+      <span class="meta">Open dashboard &rarr;</span>
+    </a>
+
+    <a class="card" href="dashboards/air_quality_dashboard.html">
+      <div class="tags"><span class="tag story">STORY DASHBOARD</span></div>
+      <h3>India Air Quality (1987–2015)</h3>
+      <p>435,742 readings across 304 locations. SO2 fell 68%, while PM10 remains ~1.7&times; India's annual limit.</p>
+      <span class="meta">Open dashboard &rarr;</span>
+    </a>
+  </div>
+
+  <footer>
+    View source code, SQL queries, Python scripts, Excel workbook, and full documentation on
+    <a href="https://github.com/dangiastha005-commits/My-Dashboards---Data-Analyst">GitHub</a>.
+  </footer>
+</main>
+</body>
+</html>

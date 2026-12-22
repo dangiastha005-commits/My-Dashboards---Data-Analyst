@@ -1,0 +1,282 @@
+{
+  "kpis": [
+    {
+      "total_customers": 7043,
+      "churned_customers": 1869,
+      "churn_rate_pct": 26.54,
+      "avg_monthly_charge": 64.76,
+      "total_mrr": 456116.6,
+      "churned_mrr": 139130.85,
+      "pct_mrr_lost": 30.5,
+      "avg_tenure_months": 32.4
+    }
+  ],
+  "by_contract": [
+    {
+      "contract": "Month-to-month",
+      "customers": 3875,
+      "churned": 1655,
+      "churn_rate_pct": 42.71,
+      "avg_monthly_charge": 66.4,
+      "lost_mrr": 120847.1,
+      "share_of_lost_mrr_pct": 86.86
+    },
+    {
+      "contract": "One year",
+      "customers": 1473,
+      "churned": 166,
+      "churn_rate_pct": 11.27,
+      "avg_monthly_charge": 65.05,
+      "lost_mrr": 14118.45,
+      "share_of_lost_mrr_pct": 10.15
+    },
+    {
+      "contract": "Two year",
+      "customers": 1695,
+      "churned": 48,
+      "churn_rate_pct": 2.83,
+      "avg_monthly_charge": 60.77,
+      "lost_mrr": 4165.3,
+      "share_of_lost_mrr_pct": 2.99
+    }
+  ],
+  "by_tenure": [
+    {
+      "tenure_band": "0-6 mo",
+      "customers": 1481,
+      "churned": 784,
+      "churn_rate_pct": 52.94,
+      "avg_monthly_charge": 54.74
+    },
+    {
+      "tenure_band": "7-12 mo",
+      "customers": 705,
+      "churned": 253,
+      "churn_rate_pct": 35.89,
+      "avg_monthly_charge": 58.95
+    },
+    {
+      "tenure_band": "13-24 mo",
+      "customers": 1024,
+      "churned": 294,
+      "churn_rate_pct": 28.71,
+      "avg_monthly_charge": 61.36
+    },
+    {
+      "tenure_band": "25-48 mo",
+      "customers": 1594,
+      "churned": 325,
+      "churn_rate_pct": 20.39,
+      "avg_monthly_charge": 65.93
+    },
+    {
+      "tenure_band": "49-72 mo",
+      "customers": 2239,
+      "churned": 213,
+      "churn_rate_pct": 9.51,
+      "avg_monthly_charge": 73.95
+    }
+  ],
+  "by_internet_support": [
+    {
+      "internet_service": "Fiber optic",
+      "tech_support": "No",
+      "customers": 2230,
+      "churned": 1101,
+      "churn_rate_pct": 49.37,
+      "avg_monthly_charge": 87.74
+    },
+    {
+      "internet_service": "DSL",
+      "tech_support": "No",
+      "customers": 1243,
+      "churned": 345,
+      "churn_rate_pct": 27.76,
+      "avg_monthly_charge": 50.98
+    },
+    {
+      "internet_service": "Fiber optic",
+      "tech_support": "Yes",
+      "customers": 866,
+      "churned": 196,
+      "churn_rate_pct": 22.63,
+      "avg_monthly_charge": 101.18
+    },
+    {
+      "internet_service": "DSL",
+      "tech_support": "Yes",
+      "customers": 1178,
+      "churned": 114,
+      "churn_rate_pct": 9.68,
+      "avg_monthly_charge": 65.61
+    },
+    {
+      "internet_service": "No",
+      "tech_support": "No internet service",
+      "customers": 1526,
+      "churned": 113,
+      "churn_rate_pct": 7.4,
+      "avg_monthly_charge": 21.08
+    }
+  ],
+  "by_payment": [
+    {
+      "payment_method": "Electronic check",
+      "customers": 2365,
+      "churned": 1071,
+      "churn_rate_pct": 45.29,
+      "lost_mrr": 84288.75
+    },
+    {
+      "payment_method": "Mailed check",
+      "customers": 1612,
+      "churned": 308,
+      "churn_rate_pct": 19.11,
+      "lost_mrr": 16803.6
+    },
+    {
+      "payment_method": "Bank transfer (automatic)",
+      "customers": 1544,
+      "churned": 258,
+      "churn_rate_pct": 16.71,
+      "lost_mrr": 20091.9
+    },
+    {
+      "payment_method": "Credit card (automatic)",
+      "customers": 1522,
+      "churned": 232,
+      "churn_rate_pct": 15.24,
+      "lost_mrr": 17946.6
+    }
+  ],
+  "by_addons": [
+    {
+      "addon_count": 0,
+      "customers": 2793,
+      "churned": 831,
+      "churn_rate_pct": 29.75,
+      "avg_monthly_charge": 42.26
+    },
+    {
+      "addon_count": 1,
+      "customers": 1467,
+      "churned": 570,
+      "churn_rate_pct": 38.85,
+      "avg_monthly_charge": 73.78
+    },
+    {
+      "addon_count": 2,
+      "customers": 1372,
+      "churned": 326,
+      "churn_rate_pct": 23.76,
+      "avg_monthly_charge": 79.58
+    },
+    {
+      "addon_count": 3,
+      "customers": 941,
+      "churned": 117,
+      "churn_rate_pct": 12.43,
+      "avg_monthly_charge": 82.82
+    },
+    {
+      "addon_count": 4,
+      "customers": 470,
+      "churned": 25,
+      "churn_rate_pct": 5.32,
+      "avg_monthly_charge": 90.92
+    }
+  ],
+  "risk_segments": [
+    {
+      "contract": "Month-to-month",
+      "internet_service": "Fiber optic",
+      "tenure_group": "0-12 mo",
+      "customers": 916,
+      "churned": 643,
+      "churn_rate_pct": 70.2,
+      "lost_mrr": 53178.3,
+      "mrr_risk_rank": 1
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "Fiber optic",
+      "tenure_group": "13+ mo",
+      "customers": 1212,
+      "churned": 519,
+      "churn_rate_pct": 42.82,
+      "lost_mrr": 47303.7,
+      "mrr_risk_rank": 2
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "DSL",
+      "tenure_group": "0-12 mo",
+      "customers": 690,
+      "churned": 293,
+      "churn_rate_pct": 42.46,
+      "lost_mrr": 13351.9,
+      "mrr_risk_rank": 3
+    },
+    {
+      "contract": "One year",
+      "internet_service": "Fiber optic",
+      "tenure_group": "13+ mo",
+      "customers": 532,
+      "churned": 102,
+      "churn_rate_pct": 19.17,
+      "lost_mrr": 10370.8,
+      "mrr_risk_rank": 4
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "DSL",
+      "tenure_group": "13+ mo",
+      "customers": 533,
+      "churned": 101,
+      "churn_rate_pct": 18.95,
+      "lost_mrr": 5015.35,
+      "mrr_risk_rank": 5
+    },
+    {
+      "contract": "Two year",
+      "internet_service": "Fiber optic",
+      "tenure_group": "13+ mo",
+      "customers": 429,
+      "churned": 31,
+      "churn_rate_pct": 7.23,
+      "lost_mrr": 3246.1,
+      "mrr_risk_rank": 6
+    }
+  ],
+  "demographics": [
+    {
+      "segment": "Non-senior",
+      "customers": 5901,
+      "churn_rate_pct": 23.61,
+      "avg_monthly_charge": 61.85
+    },
+    {
+      "segment": "Senior (65+)",
+      "customers": 1142,
+      "churn_rate_pct": 41.68,
+      "avg_monthly_charge": 79.82
+    },
+    {
+      "segment": "Single (no dependents)",
+      "customers": 3280,
+      "churn_rate_pct": 34.24,
+      "avg_monthly_charge": 62.98
+    },
+    {
+      "segment": "With partner/dependents",
+      "customers": 3763,
+      "churn_rate_pct": 19.82,
+      "avg_monthly_charge": 66.31
+    }
+  ],
+  "data_quality": {
+    "rows_loaded": 7043,
+    "duplicate_customers": 0,
+    "blank_total_charges_fixed": 11
+  }
+}

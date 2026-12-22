@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Telco Customer Churn: Where Recurring Revenue Leaks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surf:#fff;--ink:#142230;--mute:#586878;--line:#d8e0e8;--a:#0e7490;--b:#d9483b;--c:#c98500;--lo:#94a3b8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1720;--surf:#16222e;--ink:#e7eef4;--mute:#9ab0c2;--line:#283a4a;--a:#38bdf8;--b:#ff7b6e;--c:#f5b942;--lo:#5b7083;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 80px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;font-size:.9rem}
+.nav a{color:var(--a);text-decoration:none;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{background:var(--surf);border:1px solid var(--line);color:var(--a);font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+h1{font-size:clamp(2rem,5.5vw,3rem);line-height:1.1;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+section{padding:42px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0;padding-top:8px}
+p{margin:0 0 14px;max-width:70ch}
+.lead{font-size:1.12rem;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:15px 16px}
+.kpi b{display:block;font-size:1.65rem;font-weight:800;color:var(--a)}
+.kpi.risk b{color:var(--b)}
+.kpi span{font-size:.84rem;color:var(--mute)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:20px;margin:18px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card .cap{color:var(--mute);font-size:.92rem;margin:0 0 14px}
+.scroll{overflow-x:auto}
+svg text{fill:var(--mute);font:600 11px Manrope,system-ui,sans-serif}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.9rem}
+.row>span:first-child{width:175px;flex:none;color:var(--mute)}
+.row>span:last-child{width:68px;flex:none;text-align:right;font-weight:700;color:var(--ink)}
+.bar{flex:1;height:24px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:5px}
+.legend{font-size:.84rem;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){text-align:left}
+th{color:var(--mute);font-weight:700;font-size:.82rem}
+.ins{display:grid;gap:13px;margin-top:16px}
+.ins div{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--b);border-radius:10px;padding:16px 18px}
+.ins b{display:block;margin-bottom:4px}
+.ins p{margin:0;color:var(--mute)}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.imp div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px}
+.imp b{font-size:1.7rem;font-weight:800;color:var(--a);display:block}
+.imp p{margin:6px 0 0;font-size:.92rem;color:var(--mute)}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font:500 13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.note{font-size:.82rem;color:var(--mute);margin-top:24px}
+.btn{display:inline-block;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-weight:600;text-decoration:none;font-size:.86rem}
+</style>
+</head>
+<body>
+<main>
+<div class="nav">
+  <a href="../index.html">&larr; All Dashboards</a>
+  <a class="btn" href="../projects/01_telco_churn_python_sql/queries.sql">View SQL Queries</a>
+</div>
+
+<section id="intro">
+  <div class="badges"><span class="badge">PYTHON (PANDAS)</span><span class="badge">SQL (SQLITE)</span><span class="badge">KAGGLE DATASET</span></div>
+  <h1>Telco customer churn: where recurring revenue leaks</h1>
+  <p class="lead">7,043 telecom subscribers modeled across three normalized SQL tables (<code>customers</code>, <code>services</code>, <code>billing</code>) to pinpoint exactly which cohorts leave—and how much monthly revenue goes with them.</p>
+  <div class="kpis">
+    <div class="kpi"><b>7,043</b><span>Total customers</span></div>
+    <div class="kpi risk"><b>26.5%</b><span>Overall churn rate (1,869)</span></div>
+    <div class="kpi risk"><b>$139.1K</b><span>Monthly revenue lost (MRR)</span></div>
+    <div class="kpi"><b>30.5%</b><span>Share of total $456.1K MRR</span></div>
+  </div>
+</section>
+
+<section id="problem">
+  <h2>The business problem</h2>
+  <p>Losing one in four customers doesn't hurt every segment equally—lost revenue is heavily concentrated. Total monthly recurring revenue (MRR) is $456.1K, yet <strong>$139.1K (30.5%) walked out the door</strong>. Retention budgets are wasted if incentives go to loyal long-tenure customers instead of the high-risk segments driving the leak.</p>
+</section>
+
+<section id="goal">
+  <h2>The dashboard’s goal</h2>
+  <p>Use Python for cleaning and SQLite CTEs/window functions for segmentation to answer three questions fast: <strong>which contract and tenure cohorts churn fastest, which service gaps amplify risk, and which segment loses the most MRR?</strong></p>
+</section>
+
+<section id="visuals">
+  <h2>Key visuals</h2>
+
+  <div class="card">
+    <h3>Which contract loses the most customers?</h3>
+    <p class="cap">Churn rate by contract type. Month-to-month accounts for 86.9% of all lost monthly revenue ($120.8K).</p>
+    <div id="contract"></div>
+  </div>
+
+  <div class="card">
+    <h3>When do customers leave?</h3>
+    <p class="cap">Churn rate by tenure band. More than half of subscribers in their first 6 months churn before reaching stability.</p>
+    <div class="scroll"><svg id="tenure" viewBox="0 0 640 220" width="100%" role="img" aria-label="Churn rate by tenure band"></svg></div>
+  </div>
+
+  <div class="card">
+    <h3>Does Tech Support actually keep Fiber customers?</h3>
+    <p class="cap">Churn rate by internet service and tech support status. Fiber without Tech Support loses nearly half its base.</p>
+    <div id="support"></div>
+  </div>
+
+  <div class="card">
+    <h3>Which payment method &amp; add-on depth reduce churn?</h3>
+    <p class="cap">Electronic check users churn at 3× the rate of automatic credit-card payers.</p>
+    <div id="payment"></div>
+    <div class="legend" style="margin-top:18px;font-weight:700;color:var(--ink)">Churn by number of protection add-ons (Security, Backup, Device Protection, Tech Support)</div>
+    <div class="scroll"><svg id="addons" viewBox="0 0 640 205" width="100%" role="img" aria-label="Churn rate by add-on count"></svg></div>
+  </div>
+
+  <div class="card">
+    <h3>Top 6 highest-risk segments (SQL CTE + RANK())</h3>
+    <p class="cap">Ranked by total lost monthly recurring revenue (segments with 100+ customers).</p>
+    <div class="scroll"><table id="risk"></table></div>
+  </div>
+</section>
+
+<section id="insights">
+  <h2>Insights</h2>
+  <div class="ins">
+    <div><b>Month-to-month contracts cause 86.9% of lost MRR.</b><p>Churn stands at 42.7% on month-to-month ($120.8K lost MRR), compared with 11.3% on one-year and just 2.8% on two-year contracts.</p></div>
+    <div><b>The first 6 months are make-or-break.</b><p>52.9% of customers in the 0–6 month band leave, dropping to 35.9% at 7–12 months and 9.5% after 4 years.</p></div>
+    <div><b>Fiber optic without Tech Support is the single biggest service leak.</b><p>2,230 Fiber users have no Tech Support and churn at 49.4% (1,101 lost). Adding Tech Support cuts Fiber churn by more than half, to 22.6%.</p></div>
+    <div><b>#1 MRR risk segment loses $53.2K/month at a 70.2% churn rate.</b><p>Month-to-month + Fiber optic + 0–12 month tenure contains 916 customers, and 643 of them churned.</p></div>
+    <div><b>Bundling protection add-ons creates stickiness.</b><p>Churn drops steadily from 38.9% (1 add-on) to 23.8% (2), 12.4% (3), and just 5.3% for customers with all 4 add-ons.</p></div>
+  </div>
+</section>
+
+<section id="impact">
+  <h2>Business impact</h2>
+  <p>Illustrative annual estimates based on SQL query outputs (not forecasts).</p>
+  <div class="imp">
+    <div><b>$159K/yr</b><p>Saving just 25% of churned MRR in the #1 risk segment (M2M + Fiber + 0–12 mo) retains ~$13.3K/month.</p></div>
+    <div><b>Annual shift</b><p>Onboarding incentives converting month-to-month Fiber users to 1-year plans attack 87% of lost MRR.</p></div>
+    <div><b>Auto-pay &amp; support</b><p>Nudging Electronic check users (45.3% churn) to autopay (15.2–16.7%) and bundling Tech Support tackles friction early.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <h3>Featured SQL (from <code>projects/01_telco_churn_python_sql/queries.sql</code>)</h3>
+    <p class="cap">CTE + window function identifying the top revenue-at-risk cohorts.</p>
+<pre>WITH segmented AS (
+  SELECT b.contract, s.internet_service,
+         CASE WHEN c.tenure_months &lt;= 12 THEN '0-12 mo' ELSE '13+ mo' END AS tenure_group,
+         b.monthly_charges, b.churn
+  FROM customers c
+  JOIN services s ON c.customer_id = s.customer_id
+  JOIN billing  b ON c.customer_id = b.customer_id
+)
+SELECT contract, internet_service, tenure_group,
+       COUNT(*) AS customers,
+       ROUND(100.0 * AVG(churn), 2) AS churn_rate_pct,
+       ROUND(SUM(CASE WHEN churn = 1 THEN monthly_charges ELSE 0 END), 2) AS lost_mrr,
+       RANK() OVER (ORDER BY SUM(CASE WHEN churn = 1 THEN monthly_charges ELSE 0 END) DESC) AS mrr_risk_rank
+FROM segmented
+GROUP BY 1, 2, 3 HAVING COUNT(*) &gt;= 100
+ORDER BY lost_mrr DESC LIMIT 6;</pre>
+  </div>
+
+  <p class="note">Source: IBM Telco Customer Churn (Kaggle: <code>blastchar/telco-customer-churn</code>). Data cleaning fixed 11 blank <code>TotalCharges</code> rows (brand-new tenure = 0 customers set to 0.0); 0 duplicate customer IDs. Pipeline: <code>projects/01_telco_churn_python_sql/analysis.py</code>.</p>
+</section>
+</main>
+<script>
+(function(){
+  const bar = (el, rows, max, colorFn) => {
+    el.innerHTML = rows.map(r => `<div class="row"><span>${r.label}</span><div class="bar"><i style="width:${(r.val/max*100).toFixed(1)}%;background:${colorFn(r.val)}"></i></div><span>${r.val.toFixed(1)}%</span></div>`).join('');
+  };
+  bar(document.getElementById('contract'), [
+    {label:'Month-to-month', val:42.71},
+    {label:'One year', val:11.27},
+    {label:'Two year', val:2.83}
+  ], 50, v => v > 30 ? 'var(--b)' : (v > 10 ? 'var(--c)' : 'var(--a)'));
+
+  bar(document.getElementById('support'), [
+    {label:'Fiber · No Support', val:49.37},
+    {label:'DSL · No Support', val:27.76},
+    {label:'Fiber · With Support', val:22.63},
+    {label:'DSL · With Support', val:9.68},
+    {label:'No internet', val:7.40}
+  ], 55, v => v > 40 ? 'var(--b)' : (v > 20 ? 'var(--c)' : 'var(--a)'));
+
+  bar(document.getElementById('payment'), [
+    {label:'Electronic check', val:45.29},
+    {label:'Mailed check', val:19.11},
+    {label:'Bank transfer (auto)', val:16.71},
+    {label:'Credit card (auto)', val:15.24}
+  ], 50, v => v > 30 ? 'var(--b)' : 'var(--a)');
+
+  function vbars(id, data, max){
+    let s='';
+    const bw=68, gap=(560-bw*data.length)/(data.length-1);
+    [0, max/2, max].forEach(v=>{
+      const y=170-v/max*138;
+      s+=`<line x1="36" x2="620" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="30" y="${y+4}" text-anchor="end">${Math.round(v)}%</text>`;
+    });
+    data.forEach((d,i)=>{
+      const x=48+i*(bw+gap), h=d.v/max*138, c=d.v>35?'var(--b)':(d.v>20?'var(--c)':'var(--a)');
+      s+=`<rect x="${x}" y="${170-h}" width="${bw}" height="${h}" rx="5" fill="${c}"/>`;
+      s+=`<text x="${x+bw/2}" y="${170-h-6}" text-anchor="middle">${d.v.toFixed(1)}%</text>`;
+      s+=`<text x="${x+bw/2}" y="190" text-anchor="middle">${d.l}</text>`;
+    });
+    document.getElementById(id).innerHTML=s;
+  }
+  vbars('tenure', [{l:'0-6 mo',v:52.94},{l:'7-12 mo',v:35.89},{l:'13-24 mo',v:28.71},{l:'25-48 mo',v:20.39},{l:'49-72 mo',v:9.51}], 60);
+  vbars('addons', [{l:'0 add-ons',v:29.75},{l:'1 add-on',v:38.85},{l:'2 add-ons',v:23.76},{l:'3 add-ons',v:12.43},{l:'4 add-ons',v:5.32}], 45);
+
+  const riskRows = [
+    [1,'Month-to-month','Fiber optic','0-12 mo',916,643,'70.2%','$53,178'],
+    [2,'Month-to-month','Fiber optic','13+ mo',1212,519,'42.8%','$47,304'],
+    [3,'Month-to-month','DSL','0-12 mo',690,293,'42.5%','$13,352'],
+    [4,'One year','Fiber optic','13+ mo',532,102,'19.2%','$10,371'],
+    [5,'Month-to-month','DSL','13+ mo',533,101,'19.0%','$5,015'],
+    [6,'Two year','Fiber optic','13+ mo',429,31,'7.2%','$3,246']
+  ];
+  document.getElementById('risk').innerHTML =
+    '<thead><tr><th>#</th><th>Contract</th><th>Internet</th><th>Tenure</th><th>Cust.</th><th>Churned</th><th>Rate</th><th>Lost MRR</th></tr></thead><tbody>' +
+    riskRows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4].toLocaleString()}</td><td>${r[5]}</td><td style="font-weight:700;color:${r[0]<=3?'var(--b)':'var(--ink)'}">${r[6]}</td><td style="font-weight:700">${r[7]}</td></tr>`).join('') +
+    '</tbody>';
+})();
+</script>
+</body>
+</html>

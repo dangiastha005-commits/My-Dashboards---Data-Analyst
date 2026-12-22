@@ -1,29 +1,37 @@
 # Data Analytics Dashboards
 
-A portfolio of three self-contained, story-driven data analytics dashboards built to answer one clear question per project—turning raw datasets into concise executive narratives.
+A portfolio of **six end-to-end data analytics projects** combining **Python**, **SQL**, **Excel**, and self-contained, story-driven dashboards—each built to turn raw data into clear business decisions.
 
 Each dashboard follows the same **6-part storytelling framework**:
 
 1. **Introduction** — Dataset scope and headline KPIs
-2. **The Business Problem** — Why the surface numbers aren't enough
-3. **The Dashboard's Goal** — What decisions the view is designed to support
+2. **The Business Problem** — Why surface numbers aren't enough
+3. **The Dashboard's Goal** — Decisions the analysis is designed to support
 4. **Key Visuals** — Focused charts that each answer a single question
 5. **Insights** — Concrete findings backed by exact figures
 6. **Business Impact** — Actionable priorities and illustrative estimates
 
-**Tools:** Python (Pandas) for cleaning and analysis · HTML, CSS, and vanilla JavaScript (inline SVG charts) for presentation
+Browse all six projects from [index.html](index.html).
 
 ---
 
 ## Project Summary
 
+### End-to-End Projects (Kaggle Datasets · Code, SQL & Excel Included)
+
+| Project | Stack | Dataset Scope | Key Finding | Links |
+|---|---|---|---|---|
+| **Telco Customer Churn** | Python · SQL (SQLite) | 7,043 subscribers | Month-to-month contracts drive **86.9%** of $139.1K lost MRR; Fiber + no Tech Support churns at **49.4%** | [Dashboard](dashboards/telco_churn_dashboard.html) · [Code & SQL](projects/01_telco_churn_python_sql/) |
+| **Netflix Catalog Strategy** | Python · SQL (SQLite) | 7,787 titles (117 countries) | Peak additions in 2019 (2,153); TV share climbed to **34.7%** in 2020; **45.3%** mature ratings | [Dashboard](dashboards/netflix_catalog_dashboard.html) · [Code & SQL](projects/02_netflix_catalog_python_sql/) |
+| **Superstore Sales & Profit** | Excel · SQL (SQLite) | 9,994 order lines ($2.30M sales) | Discounts >20% wiped out **$135.4K** in profit; zero-discount orders earn **29.5%** margin | [Dashboard](dashboards/superstore_excel_sql_dashboard.html) · [Excel (.xlsx)](projects/03_superstore_excel_sql/superstore_dashboard.xlsx) · [SQL](projects/03_superstore_excel_sql/queries.sql) |
+
+### Exploratory Story Dashboards
+
 | Project | Dataset Scope | Key Finding | Dashboard |
 |---|---|---|---|
-| **Retail Sales 2023** | 1,000 transactions (Beauty, Clothing, Electronics) | Premium items are ~40% of transactions but **88.4%** of revenue; 4-item baskets drive **41%** of sales | [View dashboard](dashboards/retail_dashboard.html) |
+| **Retail Sales 2023** | 1,000 transactions (Beauty, Clothing, Electronics) | Premium items are ~40% of sales but **88.4%** of revenue; 4-item baskets drive **41%** of sales | [View dashboard](dashboards/retail_dashboard.html) |
 | **Medical Insurance Cost Analysis** | 1,338 insured records, 7 features | Smokers are 20.5% of people but **49.5%** of total charges (~3.8× non-smokers) | [View dashboard](dashboards/insurance_dashboard.html) |
-| **India Air Quality (1987–2015)** | 435,742 readings across 304 locations (34 states/UTs) | SO2 fell **68%** (1995–2015), while PM10 stays ~**1.7×** India's annual limit of 60 µg/m³ | [View dashboard](dashboards/air_quality_dashboard.html) |
-
-Browse all three from the landing page: [index.html](index.html).
+| **India Air Quality (1987–2015)** | 435,742 readings across 304 locations | SO2 fell **68%** (1995–2015), while PM10 stays ~**1.7×** India's annual limit of 60 µg/m³ | [View dashboard](dashboards/air_quality_dashboard.html) |
 
 ---
 
@@ -32,110 +40,104 @@ Browse all three from the landing page: [index.html](index.html).
 ```text
 .
 ├── .gitignore
-├── index.html                               # Landing page linking all dashboards
+├── index.html                                    # Portfolio hub linking all 6 dashboards
 ├── README.md
-└── dashboards/
-    ├── retail_dashboard.html                # Retail Sales 2023 story dashboard
-    ├── insurance_dashboard.html             # Medical Insurance Costs story dashboard
-    └── air_quality_dashboard.html           # India Air Quality (1987–2015) story dashboard
+├── dashboards/
+│   ├── telco_churn_dashboard.html                # Python + SQL (Kaggle)
+│   ├── netflix_catalog_dashboard.html            # Python + SQL (Kaggle)
+│   ├── superstore_excel_sql_dashboard.html       # Excel + SQL (Kaggle)
+│   ├── retail_dashboard.html                     # Story dashboard
+│   ├── insurance_dashboard.html                  # Story dashboard
+│   └── air_quality_dashboard.html                # Story dashboard
+└── projects/
+    ├── 01_telco_churn_python_sql/
+    │   ├── analysis.py                           # Python + SQLite ETL & query runner
+    │   ├── schema.sql                            # Normalized 3-table schema
+    │   ├── queries.sql                           # 8 analytical SQL queries (CTEs, RANK)
+    │   ├── summary.json                          # Verified SQL outputs
+    │   └── README.md
+    ├── 02_netflix_catalog_python_sql/
+    │   ├── analysis.py                           # Python + SQLite ETL & bridge-table builder
+    │   ├── schema.sql                            # Normalized schema (titles, genres, countries)
+    │   ├── queries.sql                           # 9 analytical SQL queries (JOINs, LAG YoY)
+    │   ├── summary.json                          # Verified SQL outputs
+    │   └── README.md
+    └── 03_superstore_excel_sql/
+        ├── build_excel_and_sql.py                # Builds SQLite DB + Excel dashboard workbook
+        ├── schema.sql                            # Normalized schema (customers, products, order_items)
+        ├── queries.sql                           # 9 analytical SQL queries (margins, discounts, YoY)
+        ├── superstore_dashboard.xlsx             # Live Excel workbook (formulas, charts, Pivot-ready)
+        ├── summary.json                          # Verified SQL outputs
+        └── README.md
 ```
 
 ---
 
-## Projects
+## End-to-End Projects (Kaggle)
 
-### 1. Retail Sales 2023: Where the Money Really Comes From
+### 1. Telco Customer Churn — Python + SQL
+[`dashboards/telco_churn_dashboard.html`](dashboards/telco_churn_dashboard.html) · [`projects/01_telco_churn_python_sql/`](projects/01_telco_churn_python_sql/)
+
+- **Kaggle Source:** `blastchar/telco-customer-churn` (IBM Telco Customer Churn; 7,043 subscribers)
+- **Data Engineering & SQL:** Normalized into `customers`, `services`, and `billing` tables in SQLite. `queries.sql` uses `JOIN`s, CTEs, `CASE` bucketing, and `RANK() OVER` window functions.
+- **Key Findings:**
+  - **26.5% overall churn** (1,869 customers), costing **$139.1K in MRR** (30.5% of $456.1K total MRR).
+  - **Month-to-month contracts:** 42.7% churn, generating **86.9%** of all lost MRR ($120.8K), vs. 2.8% for two-year contracts.
+  - **Early tenure risk:** 0–6 month customers churn at **52.9%** vs. 9.5% at 49–72 months.
+  - **Service gap:** Fiber optic without Tech Support churns at **49.4%** (1,101 lost) vs. **22.6%** with Tech Support.
+  - **#1 risk segment:** Month-to-month + Fiber optic + 0–12 mo tenure → **70.2% churn**, **$53.2K/mo lost MRR**.
+
+### 2. Netflix Movies & TV Shows Catalog — Python + SQL
+[`dashboards/netflix_catalog_dashboard.html`](dashboards/netflix_catalog_dashboard.html) · [`projects/02_netflix_catalog_python_sql/`](projects/02_netflix_catalog_python_sql/)
+
+- **Kaggle Source:** `shivamb/netflix-shows` (7,787 titles; TidyTuesday snapshot)
+- **Data Engineering & SQL:** Parses dates/durations and unnests comma-separated genres and countries into bridge tables (`title_genres`: 17,071 links; `title_countries`: 9,063 links). Uses `LAG()` window functions for YoY growth.
+- **Key Findings:**
+  - **69.1% Movies** (5,377) and **30.9% TV Shows** (2,410) across **117 countries** and **42 genres**.
+  - **Format shift:** Additions peaked in 2019 (2,153) and eased -6.7% in 2020 (2,009), while **TV share rose from 25.5% (2018) to 34.7% (2020)**.
+  - **Regional specialization:** US (3,297), India (990, **92.4% movies**), UK (723), vs. South Korea (212, **74.1% TV**) and Japan (287, **64.1% TV**).
+  - **Rating & freshness:** **45.3% Mature** (TV-MA/R/NC-17) vs. 10.1% Kids & Family; **36.4%** added the same year as release.
+  - **Short-run TV:** **66.7%** of TV shows have just 1 season; **49.6%** of movies run 90–119 minutes.
+
+### 3. Sample Superstore Sales & Profit — Excel + SQL
+[`dashboards/superstore_excel_sql_dashboard.html`](dashboards/superstore_excel_sql_dashboard.html) · [`superstore_dashboard.xlsx`](projects/03_superstore_excel_sql/superstore_dashboard.xlsx) · [`projects/03_superstore_excel_sql/`](projects/03_superstore_excel_sql/)
+
+- **Kaggle Source:** `vivek468/superstore-dataset-final` (9,994 line items across 5,009 orders, 2015–2018)
+- **Excel Deliverable (`superstore_dashboard.xlsx`):** 4 formatted sheets — **`Dashboard`** (live `SUMIFS`/`COUNTIFS`/`AVERAGEIFS` KPIs, conditional formatting, 3 native Excel charts), **`SQL_Results`** (outputs of all SQL queries), **`Pivot_Ready`** (Year × Region × Category × Segment), and **`Clean_Data`** (9,994 filtered rows).
+- **Key Findings (verified identically in SQLite & Excel formulas):**
+  - **$2.30M sales**, **$286.4K profit** (**12.5% margin**), 5,009 orders, 793 customers.
+  - **Discount erosion:** 0% discount earns **$321.0K** (29.5% margin) and 1–20% earns **$100.8K** (11.9%), while 21–40% loses **-$35.8K** (-15.3%) and 41%+ loses **-$99.6K** (-77.4%)—**$135.4K destroyed**.
+  - **Product drains:** Tables (-$17.7K), Bookcases (-$3.5K), and Supplies (-$1.2K) lose money; Copiers (+$55.6K, 37.2% margin) lead.
+  - **Loss-making states:** Texas (-$25.7K, 37.0% avg discount), Ohio (-$17.0K), Pennsylvania (-$15.6K), and Illinois (-$12.6K, 39.0% avg discount).
+
+---
+
+## Exploratory Story Dashboards
+
+### 4. Retail Sales 2023: Where the Money Really Comes From
 [`dashboards/retail_dashboard.html`](dashboards/retail_dashboard.html)
+- 1,000 synthetic transactions ($456K revenue, $456 AOV). Premium items (~40% of transactions) generate **88.4%** of revenue ($403K). 4-item baskets drive 41% ($186K). May ($53K) and Saturday ($79K) peak.
 
-- **Dataset:** 1,000 synthetic transactions (1 Jan 2023 – 1 Jan 2024) from 1,000 unique customers across Beauty, Clothing, and Electronics. Columns: `Transaction ID`, `Date`, `Customer ID`, `Gender`, `Age`, `Product Category`, `Quantity`, `Price per Unit`, and `Total Amount`.
-- **Headline KPIs:** $456K total revenue · 1,000 transactions · $456 average order value · 1,000 unique customers.
-- **Business Problem:** Categories, genders, and age groups look evenly balanced on the surface—hiding 2×+ monthly revenue swings, heavy dependence on high-priced items, and zero repeat purchases.
-- **Visuals:** Monthly revenue bar chart (2023), transaction vs. revenue share by price tier, revenue by basket size (1–4 items), age × category revenue heatmap, and revenue by day of week.
-- **Key Insights:**
-  - **Premium concentration:** 396 transactions priced at 300 or 500 (~40%) generate $403K (**88.4%** of revenue); the remaining 604 low-priced items (25–50) generate just $53K (11.6%).
-  - **Price drives order value, not demographics:** Price per unit correlates strongly with order value (`0.85`), while age does not (`-0.06`). Men and women spend similarly, and every category sells across all price tiers.
-  - **Bigger baskets multiply revenue:** 4-item orders bring in $186K (41% of revenue) vs. $45K for 1-item orders, $81K for 2-item, and $144K for 3-item orders.
-  - **No repeat customers:** All 1,000 transactions belong to distinct customer IDs (likely by synthetic design, though retention would be the first metric to track in a real store).
-  - **Seasonality & timing:** Q2 ($124K) and Q4 ($126K) lead; Q3 ($96K) trails. May ($53K) and October ($47K) peak; September ($24K) and March ($29K) dip. Saturday is the strongest day ($79K), nearly 50% above Thursday ($54K).
-  - **Age-group preferences:** Ages 25–34 lead in Clothing ($42K), 55+ in Electronics ($38K), and 45–54 in Beauty ($36K); ages 18–24 spend the least overall ($75K).
-- **Illustrative Business Impact:**
-  - Upgrading 60 of the 604 low-priced buyers to a premium item: **+$56K** (~12% revenue lift).
-  - Winning back 1 in 10 customers for one average order: **+$46K** (~10% revenue lift).
-  - Targeted campaigns for September, March, and weekends to smooth demand.
-- **Notes:** Synthetic dataset; `$` is used for readability (no currency is specified in the source file). The single transaction on 1 Jan 2024 is excluded from the monthly chart.
-
----
-
-### 2. Medical Insurance Costs: What Really Drives the Bill
+### 5. Medical Insurance Costs: What Really Drives the Bill
 [`dashboards/insurance_dashboard.html`](dashboards/insurance_dashboard.html)
+- 1,338 records ($17.8M total charges, $13.3K mean vs. $9.4K median). Smokers are **20.5%** of people but **49.5%** of charges ($32.1K vs. $8.4K avg); obese smokers average **$41.7K**.
 
-- **Dataset:** 1,338 insured individuals with 7 attributes and no missing values.
-- **Headline KPIs:** $17.8M total charges · 1,338 people insured · $13.3K average charge · $9.4K median charge.
-- **Business Problem:** Because the average ($13.3K) is well above the median ($9.4K), a small group of high-cost individuals pulls total claims upward. Pricing fairly requires separating real cost drivers from weak signals.
-- **Visuals:** Share of people vs. total charges (smokers vs. non-smokers), average charge by age group (grouped by smoking status), average charge by BMI category (grouped by smoking status), and average charge by sex and region.
-- **Key Insights:**
-  - **Smoking is the dominant driver:** Smokers represent **20.5%** of people but **49.5%** of total charges, averaging $32.1K vs. $8.4K for non-smokers (~3.8× higher).
-  - **Extreme-cost concentration:** **98%** of people in the top 10% of charges are smokers.
-  - **Age raises costs steadily:** Average charges climb from $9.2K (ages 18–29) to $17.9K (ages 50–64). Non-smoker averages roughly triple ($4.4K → $13.4K), while smokers rise from $27.5K to $38.7K.
-  - **Obesity amplifies smoking risk:** Obese smokers average $41.7K (~2× non-obese smokers at $21.4K). Among non-smokers, the gap is small ($8.9K obese vs. $7.7K normal weight).
-  - **Sex, region, and children barely move the needle:** Regional averages sit between $12.3K (Southwest) and $14.7K (Southeast); men average $14.0K vs. $12.6K for women.
-- **Illustrative Business Impact:**
-  - The 145 people who are both smokers and obese account for **34%** of all charges.
-  - If 10% of smokers (~27 people) quit, the gap to non-smoker averages implies savings of up to **~$640K** (~4% of total charges; actual realized savings would be smaller).
-  - Prioritizing smoking status and age over sex or region yields fairer, risk-aligned pricing.
-- **Notes:** Practice dataset; `$` is used for readability (no currency is specified in the source file). Group averages reflect associations in the data, not causal proof.
-
----
-
-### 3. India Air Quality (1987–2015): Cleaner Gases, Stubborn Dust
+### 6. India Air Quality (1987–2015): Cleaner Gases, Stubborn Dust
 [`dashboards/air_quality_dashboard.html`](dashboards/air_quality_dashboard.html)
-
-- **Dataset:** 435,742 pollution readings across 304 monitoring locations in 34 states and territories over 29 years (1987–2015), tracking sulphur dioxide (**SO2**), nitrogen dioxide (**NO2**), and fine dust (**PM10**, listed as RSPM in the source file) in µg/m³.
-- **Headline KPIs:** 435,742 readings · 304 locations · 29 years (1987–2015) · 3 tracked pollutants.
-- **Business Problem:** Decades of uneven monitoring make it hard for regulators and city leaders to see which pollutants improved, which stayed dangerous, and where/when action is most urgent.
-- **Visuals:** Yearly SO2 and NO2 line chart (1987–2015), yearly PM10 bar chart (2004–2015) with India's 60 µg/m³ annual limit line, top 8 most affected states by average PM10, and monthly PM10 seasonality (2010–2015).
-- **Key Insights:**
-  - **SO2 dropped sharply:** Fell **68%**, from 26.0 µg/m³ (1995) to 8.4 µg/m³ (2015).
-  - **NO2 stayed flat:** 30.6 µg/m³ in 1987 vs. 23.6 in 2015, staying within a narrow ~22–29 band since 2000.
-  - **PM10 remains stubbornly high:** Averaged 100.9 µg/m³ in 2015—about **1.7×** India's annual limit of 60 µg/m³—down slowly from 121.2 in 2004.
-  - **Worst-affected states (PM10 avg):** Delhi (196.6), Uttar Pradesh (177.0), Punjab (173.5), Jharkhand (168.5), Haryana (149.9), Uttarakhand (149.0), Rajasthan (142.0), and Chhattisgarh (126.5). Delhi's NO2 is also high (53.5 µg/m³).
-  - **Strong winter spike:** December PM10 averages 123.1 µg/m³ vs. 86.9 in August—about **40%** higher than monsoon months.
-- **Policy & Planning Impact:**
-  - **41%** cut needed in national average PM10 (100.9 → 60 µg/m³).
-  - **70%** cut needed in Delhi (196.6 → 60 µg/m³).
-  - Focus resources on fine dust and NO2 (traffic and combustion), prioritize Delhi, Uttar Pradesh, and Punjab, and intensify dust controls during winter.
-- **Notes & Caveats:** The monitoring network expanded from ~300 readings/year (1987) to nearly 49,000/year (2015), so long-term trends partly reflect where stations were added. PM10 has been recorded since 2003 (chart displays 2004–2015). PM2.5 is excluded because ~98% of values are missing. Records without valid dates were dropped. Annual limit values are commonly cited national standards—verify current official figures for compliance.
+- 435,742 readings across 304 monitoring locations. SO2 fell **68%** (26.0 → 8.4 µg/m³), NO2 stayed flat (23.6 µg/m³ in 2015), and PM10 remains **100.9 µg/m³** (~1.7× India's annual limit of 60).
 
 ---
 
-## How to View the Dashboards
+## How to View & Run
 
-### Locally
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/dangiastha005-commits/My-Dashboards---Data-Analyst.git
-   ```
-2. Open `index.html` or any file in `dashboards/` directly in your browser. No build step, server, or external library installation is required.
-
-### Online (GitHub Pages)
-1. Open the repository on GitHub and go to **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then click **Save**.
-4. Open the generated GitHub Pages URL once deployment completes.
+- **View online:** Enable GitHub Pages (**Settings → Pages → Deploy from a branch**, `main`, `/ (root)`) to browse all 6 dashboards and download the `.xlsx` workbook.
+- **View locally:** Clone this repo and open `index.html` or any file in `dashboards/` directly in your browser.
+- **Re-run Python/SQL/Excel pipelines:** Install `pandas` and `openpyxl`, place the respective Kaggle CSV files in `data/` (excluded via `.gitignore`), and run the script inside each folder under `projects/`.
 
 ---
 
-## Design & Technical Highlights
+## Notes & Disclaimer
 
-- **Zero-dependency charts:** Pure HTML, CSS, and vanilla JavaScript with crisp, inline SVG graphics.
-- **Adaptive theme:** Automatically follows the viewer's light/dark mode preference (`prefers-color-scheme: dark`).
-- **Responsive layout:** Readable on both desktop and mobile screens with horizontal scroll containers for charts and tables.
-- **Data hygiene:** Raw datasets (`.csv`, `.zip`, `data/`) are excluded via `.gitignore` for size and licensing reasons; findings are presented from cleaned, aggregated summaries.
-
----
-
-## Disclaimer
-
-- The retail and insurance datasets are simulated or public practice datasets; insights describe patterns within those datasets, not real businesses or underwriting advice.
-- All business impact figures are illustrative estimates based on historical averages, not forecasts.
-- Raw data files and cleaning scripts are not included in this repository.
+- Raw CSV datasets and generated `.db` SQLite files are excluded via `.gitignore` to keep the repository lightweight.
+- Datasets were sourced from classic Kaggle datasets (`blastchar/telco-customer-churn`, `shivamb/netflix-shows`, `vivek468/superstore-dataset-final`).
+- Practice/simulated datasets illustrate analytical patterns rather than real-world company financials or causal claims. All business impact figures are illustrative estimates.

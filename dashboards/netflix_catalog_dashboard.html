@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Netflix Catalog Strategy: From Movie Library to Global Series</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f4;--surf:#fff;--ink:#1c191a;--mute:#64595c;--line:#e3dcdc;--a:#b91c1c;--b:#1f2937;--c:#d97706;--lo:#a89ea0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141213;--surf:#1f1b1d;--ink:#f3ecee;--mute:#b0a3a6;--line:#352e31;--a:#f87171;--b:#cbd5e1;--c:#fbbf24;--lo:#6b5f63;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 80px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;font-size:.9rem}
+.nav a{color:var(--a);text-decoration:none;font-weight:600}
+.btn{display:inline-block;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-weight:600;text-decoration:none;font-size:.86rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{background:var(--surf);border:1px solid var(--line);color:var(--a);font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+h1{font-size:clamp(2rem,5.5vw,3rem);line-height:1.1;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+section{padding:42px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0;padding-top:8px}
+p{margin:0 0 14px;max-width:70ch}
+.lead{font-size:1.12rem;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:15px 16px}
+.kpi b{display:block;font-size:1.65rem;font-weight:800;color:var(--a)}
+.kpi span{font-size:.84rem;color:var(--mute)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:20px;margin:18px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card .cap{color:var(--mute);font-size:.92rem;margin:0 0 14px}
+.scroll{overflow-x:auto}
+svg text{fill:var(--mute);font:600 11px Manrope,system-ui,sans-serif}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+.row>span:first-child{width:170px;flex:none;color:var(--mute)}
+.row>span:last-child{width:76px;flex:none;text-align:right;font-weight:700;color:var(--ink)}
+.bar{flex:1;display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{font-size:.84rem;color:var(--mute);margin-top:10px}
+.ins{display:grid;gap:13px;margin-top:16px}
+.ins div{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:10px;padding:16px 18px}
+.ins b{display:block;margin-bottom:4px}
+.ins p{margin:0;color:var(--mute)}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.imp div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px}
+.imp b{font-size:1.7rem;font-weight:800;color:var(--a);display:block}
+.imp p{margin:6px 0 0;font-size:.92rem;color:var(--mute)}
+pre{background:#18181b;color:#f4f4f5;padding:16px;border-radius:10px;overflow-x:auto;font:500 13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.note{font-size:.82rem;color:var(--mute);margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<div class="nav">
+  <a href="../index.html">&larr; All Dashboards</a>
+  <a class="btn" href="../projects/02_netflix_catalog_python_sql/queries.sql">View SQL Queries</a>
+</div>
+
+<section id="intro">
+  <div class="badges"><span class="badge">PYTHON (PANDAS)</span><span class="badge">SQL (SQLITE)</span><span class="badge">KAGGLE DATASET</span></div>
+  <h1>Netflix catalog strategy: from movie library to global series</h1>
+  <p class="lead">7,787 movies and TV shows normalized into relational SQL tables (<code>titles</code>, <code>title_genres</code>, <code>title_countries</code>) to examine expansion speed, international strategy, audience mix, and catalog freshness.</p>
+  <div class="kpis">
+    <div class="kpi"><b>7,787</b><span>Total titles</span></div>
+    <div class="kpi"><b>69.1%</b><span>Movies (5,377) vs 30.9% TV</span></div>
+    <div class="kpi"><b>117</b><span>Countries represented</span></div>
+    <div class="kpi"><b>42</b><span>Distinct genre tags</span></div>
+  </div>
+</section>
+
+<section id="problem">
+  <h2>The business problem</h2>
+  <p>Raw streaming catalogs store comma-separated genres and multi-country co-productions inside flat text columns, making accurate counts impossible without normalization. Content leaders need clear answers on <strong>whether the catalog is shifting toward TV, which markets drive volume vs. series, and how fresh the library really is.</strong></p>
+</section>
+
+<section id="goal">
+  <h2>The dashboard’s goal</h2>
+  <p>Unnest multi-value columns into SQL bridge tables via Python, then use relational JOINs and <code>LAG()</code> YoY growth queries to expose growth pace, regional specializations, rating skew, and release lag.</p>
+</section>
+
+<section id="visuals">
+  <h2>Key visuals</h2>
+
+  <div class="card">
+    <h3>How fast did Netflix grow—and is the format shifting?</h3>
+    <p class="cap">Titles added per year (2015–2020), stacked by Movies and TV Shows. Peak volume hit in 2019 (2,153); TV share rose from 25.5% (2018) to 34.7% (2020).</p>
+    <div class="scroll"><svg id="yearly" viewBox="0 0 640 230" width="100%" role="img" aria-label="Netflix titles added per year"></svg></div>
+    <div class="legend"><span style="color:var(--a)">&#9632;</span> Movies &nbsp; <span style="color:var(--b)">&#9632;</span> TV Shows</div>
+  </div>
+
+  <div class="card">
+    <h3>Which countries power the catalog (and Movies vs. TV)?</h3>
+    <p class="cap">Top 10 countries from <code>title_countries</code> bridge table. India is 92.4% movies, while South Korea (74.1%) and Japan (64.1%) skew heavily toward TV.</p>
+    <div id="countries"></div>
+    <div class="legend"><span style="color:var(--a)">&#9632;</span> Movies &nbsp; <span style="color:var(--b)">&#9632;</span> TV Shows</div>
+  </div>
+
+  <div class="card">
+    <h3>Top 8 genres &amp; audience rating mix</h3>
+    <p class="cap">International Movies and Dramas lead volume. Nearly half (45.3%) of the entire catalog targets mature audiences (TV-MA / R / NC-17).</p>
+    <div id="genres"></div>
+    <div class="legend" style="margin-top:18px;font-weight:700;color:var(--ink)">Audience rating tiers</div>
+    <div id="ratings"></div>
+  </div>
+
+  <div class="card">
+    <h3>How fresh is the library—and how long are shows &amp; movies?</h3>
+    <p class="cap">Gap between release year and date added (36.4% added same year). Most movies run 90–119 min; 66.7% of TV shows have just 1 season.</p>
+    <div class="scroll"><svg id="fresh" viewBox="0 0 640 210" width="100%" role="img" aria-label="Catalog freshness lag buckets"></svg></div>
+  </div>
+</section>
+
+<section id="insights">
+  <h2>Insights</h2>
+  <div class="ins">
+    <div><b>Volume peaked in 2019 while TV share accelerated.</b><p>Additions jumped from 88 (2015) to 2,153 (2019) before easing 6.7% to 2,009 (2020)—yet TV shows actually <em>grew</em> in 2020 (697 vs. 656, 34.7% share).</p></div>
+    <div><b>Global content strategies differ sharply by market.</b><p>US leads with 3,297 titles, followed by India (990, 92.4% movies) and UK (723). South Korea (74.1% TV) and Japan (64.1% TV) act as prestige-series hubs.</p></div>
+    <div><b>Mature content dominates the library.</b><p>TV-MA / R / NC-17 titles make up 45.3% (3,531), Teens (TV-14 / PG-13) add 29.8%, while Kids &amp; Family represents 10.1% (790 titles).</p></div>
+    <div><b>Nearly two-thirds of the catalog is under 3 years old.</b><p>36.4% arrived the same year as release and another 27.4% within 1–2 years (average lag 4.6 years), showing strong pivot toward originals and recent releases.</p></div>
+    <div><b>Short-run TV dominates; classic 90–119 min movies dominate film.</b><p>66.7% of TV shows (1,608) have only 1 season—highlighting limited series and aggressive early renewal discipline—while 49.6% of movies run 90–119 min (avg 99.3 min).</p></div>
+  </div>
+</section>
+
+<section id="impact">
+  <h2>Business impact</h2>
+  <div class="imp">
+    <div><b>TV-first pivot</b><p>Even as movie additions fell in 2020, TV additions grew +6.2% YoY, reflecting multi-episode retention value.</p></div>
+    <div><b>Regional playbook</b><p>Pairing India's film scale with Korea/Japan's series output diversifies both volume and binge engagement.</p></div>
+    <div><b>Kids whitespace</b><p>At just 10.1% of titles, family programming represents a clear growth lever against rival streaming catalogs.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <h3>Featured SQL (from <code>projects/02_netflix_catalog_python_sql/queries.sql</code>)</h3>
+    <p class="cap"><code>LAG()</code> window function computing YoY growth and TV share shift.</p>
+<pre>WITH yearly AS (
+  SELECT year_added, COUNT(*) AS total_added,
+         SUM(CASE WHEN type = 'Movie' THEN 1 ELSE 0 END)   AS movies,
+         SUM(CASE WHEN type = 'TV Show' THEN 1 ELSE 0 END) AS tv_shows
+  FROM titles WHERE year_added BETWEEN 2015 AND 2020
+  GROUP BY year_added
+)
+SELECT year_added, total_added, movies, tv_shows,
+       ROUND(100.0 * tv_shows / total_added, 1) AS tv_share_pct,
+       ROUND(100.0 * (total_added - LAG(total_added) OVER (ORDER BY year_added))
+             / NULLIF(LAG(total_added) OVER (ORDER BY year_added), 0), 1) AS yoy_growth_pct
+FROM yearly ORDER BY year_added;</pre>
+  </div>
+
+  <p class="note">Source: Netflix Movies &amp; TV Shows (Kaggle: <code>shivamb/netflix-shows</code>, snapshot via TidyTuesday). Normalization produced 17,071 genre links and 9,063 country links across 7,787 titles (7,280 with country data; 2,389 missing director; 10 missing date added). Pipeline: <code>projects/02_netflix_catalog_python_sql/analysis.py</code>.</p>
+</section>
+</main>
+<script>
+(function(){
+  const Y = [
+    {y:'2015',m:58,t:30},{y:'2016',m:258,t:185},{y:'2017',m:864,t:361},
+    {y:'2018',m:1255,t:430},{y:'2019',m:1497,t:656},{y:'2020',m:1312,t:697}
+  ];
+  let s='', max=2400, bw=62, gap=(540-bw*Y.length)/(Y.length-1);
+  [0,1000,2000].forEach(v=>{
+    const y=185-v/max*148;
+    s+=`<line x1="44" x2="620" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="38" y="${y+4}" text-anchor="end">${v}</text>`;
+  });
+  Y.forEach((d,i)=>{
+    const x=56+i*(bw+gap), mh=d.m/max*148, th=d.t/max*148;
+    s+=`<rect x="${x}" y="${185-mh}" width="${bw}" height="${mh}" fill="var(--a)"/>`;
+    s+=`<rect x="${x}" y="${185-mh-th}" width="${bw}" height="${th}" rx="3" fill="var(--b)"/>`;
+    s+=`<text x="${x+bw/2}" y="${185-mh-th-6}" text-anchor="middle">${(d.m+d.t).toLocaleString()}</text>`;
+    s+=`<text x="${x+bw/2}" y="205" text-anchor="middle">${d.y}</text>`;
+  });
+  document.getElementById('yearly').innerHTML=s;
+
+  const C = [
+    ['United States',2431,866],['India',915,75],['United Kingdom',467,256],
+    ['Canada',286,126],['France',265,84],['Japan',103,184],
+    ['Spain',158,57],['South Korea',55,157],['Germany',157,42],['Mexico',101,53]
+  ];
+  document.getElementById('countries').innerHTML = C.map(r=>
+    `<div class="row"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/3400*100}%;background:var(--a)"></i><i style="width:${r[2]/3400*100}%;background:var(--b)"></i></div><span>${(r[1]+r[2]).toLocaleString()}</span></div>`
+  ).join('');
+
+  const G = [
+    ['International Movies',2437,0],['Dramas',2106,0],['Comedies',1471,0],
+    ['International TV Shows',0,1199],['Documentaries',786,0],
+    ['Action & Adventure',721,0],['TV Dramas',0,704],['Independent Movies',673,0]
+  ];
+  document.getElementById('genres').innerHTML = G.map(r=>
+    `<div class="row"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/2600*100}%;background:var(--a)"></i><i style="width:${r[2]/2600*100}%;background:var(--b)"></i></div><span>${(r[1]+r[2]).toLocaleString()}</span></div>`
+  ).join('');
+
+  const R = [
+    ['Mature (TV-MA/R)',45.3,'var(--a)'],['Teens (TV-14/PG-13)',29.8,'var(--c)'],
+    ['Parental (TV-PG/PG)',13.5,'var(--b)'],['Kids & Family',10.1,'var(--lo)']
+  ];
+  document.getElementById('ratings').innerHTML = R.map(r=>
+    `<div class="row"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/50*100}%;background:${r[2]}"></i></div><span>${r[1]}%</span></div>`
+  ).join('');
+
+  const F = [{l:'Same year',v:36.4},{l:'1-2 yrs',v:27.4},{l:'3-5 yrs',v:12.9},{l:'6-10 yrs',v:10.4},{l:'11+ yrs',v:13.0}];
+  let fs='', fbw=72, fg=(540-fbw*F.length)/(F.length-1);
+  [0,20,40].forEach(v=>{const y=170-v/42*135;fs+=`<line x1="40" x2="620" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="34" y="${y+4}" text-anchor="end">${v}%</text>`;});
+  F.forEach((d,i)=>{
+    const x=56+i*(fbw+fg), h=d.v/42*135, c=i<2?'var(--a)':'var(--lo)';
+    fs+=`<rect x="${x}" y="${170-h}" width="${fbw}" height="${h}" rx="5" fill="${c}"/>`;
+    fs+=`<text x="${x+fbw/2}" y="${170-h-6}" text-anchor="middle">${d.v}%</text>`;
+    fs+=`<text x="${x+fbw/2}" y="190" text-anchor="middle">${d.l}</text>`;
+  });
+  document.getElementById('fresh').innerHTML=fs;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+{
+  "kpis": [
+    {
+      "total_titles": 7787,
+      "movies": 5377,
+      "tv_shows": 2410,
+      "movie_pct": 69.1,
+      "tv_pct": 30.9,
+      "unique_countries": 117,
+      "unique_genres": 42,
+      "min_year_added": 2008,
+      "max_year_added": 2021,
+      "avg_movie_min": 99.3,
+      "avg_years_to_add": 4.6
+    }
+  ],
+  "added_by_year": [
+    {
+      "year_added": 2015,
+      "total_added": 88,
+      "movies": 58,
+      "tv_shows": 30,
+      "tv_share_pct": 34.1,
+      "yoy_growth_pct": NaN
+    },
+    {
+      "year_added": 2016,
+      "total_added": 443,
+      "movies": 258,
+      "tv_shows": 185,
+      "tv_share_pct": 41.8,
+      "yoy_growth_pct": 403.4
+    },
+    {
+      "year_added": 2017,
+      "total_added": 1225,
+      "movies": 864,
+      "tv_shows": 361,
+      "tv_share_pct": 29.5,
+      "yoy_growth_pct": 176.5
+    },
+    {
+      "year_added": 2018,
+      "total_added": 1685,
+      "movies": 1255,
+      "tv_shows": 430,
+      "tv_share_pct": 25.5,
+      "yoy_growth_pct": 37.6
+    },
+    {
+      "year_added": 2019,
+      "total_added": 2153,
+      "movies": 1497,
+      "tv_shows": 656,
+      "tv_share_pct": 30.5,
+      "yoy_growth_pct": 27.8
+    },
+    {
+      "year_added": 2020,
+      "total_added": 2009,
+      "movies": 1312,
+      "tv_shows": 697,
+      "tv_share_pct": 34.7,
+      "yoy_growth_pct": -6.7
+    }
+  ],
+  "top_countries": [
+    {
+      "country": "United States",
+      "total_titles": 3297,
+      "movies": 2431,
+      "tv_shows": 866,
+      "tv_share_pct": 26.3
+    },
+    {
+      "country": "India",
+      "total_titles": 990,
+      "movies": 915,
+      "tv_shows": 75,
+      "tv_share_pct": 7.6
+    },
+    {
+      "country": "United Kingdom",
+      "total_titles": 723,
+      "movies": 467,
+      "tv_shows": 256,
+      "tv_share_pct": 35.4
+    },
+    {
+      "country": "Canada",
+      "total_titles": 412,
+      "movies": 286,
+      "tv_shows": 126,
+      "tv_share_pct": 30.6
+    },
+    {
+      "country": "France",
+      "total_titles": 349,
+      "movies": 265,
+      "tv_shows": 84,
+      "tv_share_pct": 24.1
+    },
+    {
+      "country": "Japan",
+      "total_titles": 287,
+      "movies": 103,
+      "tv_shows": 184,
+      "tv_share_pct": 64.1
+    },
+    {
+      "country": "Spain",
+      "total_titles": 215,
+      "movies": 158,
+      "tv_shows": 57,
+      "tv_share_pct": 26.5
+    },
+    {
+      "country": "South Korea",
+      "total_titles": 212,
+      "movies": 55,
+      "tv_shows": 157,
+      "tv_share_pct": 74.1
+    },
+    {
+      "country": "Germany",
+      "total_titles": 199,
+      "movies": 157,
+      "tv_shows": 42,
+      "tv_share_pct": 21.1
+    },
+    {
+      "country": "Mexico",
+      "total_titles": 154,
+      "movies": 101,
+      "tv_shows": 53,
+      "tv_share_pct": 34.4
+    }
+  ],
+  "top_genres": [
+    {
+      "genre": "International Movies",
+      "total_titles": 2437,
+      "movies": 2437,
+      "tv_shows": 0
+    },
+    {
+      "genre": "Dramas",
+      "total_titles": 2106,
+      "movies": 2106,
+      "tv_shows": 0
+    },
+    {
+      "genre": "Comedies",
+      "total_titles": 1471,
+      "movies": 1471,
+      "tv_shows": 0
+    },
+    {
+      "genre": "International TV Shows",
+      "total_titles": 1199,
+      "movies": 0,
+      "tv_shows": 1199
+    },
+    {
+      "genre": "Documentaries",
+      "total_titles": 786,
+      "movies": 786,
+      "tv_shows": 0
+    },
+    {
+      "genre": "Action & Adventure",
+      "total_titles": 721,
+      "movies": 721,
+      "tv_shows": 0
+    },
+    {
+      "genre": "TV Dramas",
+      "total_titles": 704,
+      "movies": 0,
+      "tv_shows": 704
+    },
+    {
+      "genre": "Independent Movies",
+      "total_titles": 673,
+      "movies": 673,
+      "tv_shows": 0
+    },
+    {
+      "genre": "Children & Family Movies",
+      "total_titles": 532,
+      "movies": 532,
+      "tv_shows": 0
+    },
+    {
+      "genre": "Romantic Movies",
+      "total_titles": 531,
+      "movies": 531,
+      "tv_shows": 0
+    }
+  ],
+  "by_rating": [
+    {
+      "audience_tier": "Mature (TV-MA / R / NC-17)",
+      "total_titles": 3531,
+      "movies": 2511,
+      "tv_shows": 1020,
+      "share_pct": 45.3
+    },
+    {
+      "audience_tier": "Teens (TV-14 / PG-13)",
+      "total_titles": 2317,
+      "movies": 1658,
+      "tv_shows": 659,
+      "share_pct": 29.8
+    },
+    {
+      "audience_tier": "Parental Guidance (TV-PG / PG)",
+      "total_titles": 1053,
+      "movies": 752,
+      "tv_shows": 301,
+      "share_pct": 13.5
+    },
+    {
+      "audience_tier": "Kids & Family",
+      "total_titles": 790,
+      "movies": 367,
+      "tv_shows": 423,
+      "share_pct": 10.1
+    },
+    {
+      "audience_tier": "Other / Unrated",
+      "total_titles": 96,
+      "movies": 89,
+      "tv_shows": 7,
+      "share_pct": 1.2
+    }
+  ],
+  "freshness": [
+    {
+      "lag_bucket": "Same year (Original/New)",
+      "total_titles": 2825,
+      "share_pct": 36.4
+    },
+    {
+      "lag_bucket": "1-2 years",
+      "total_titles": 2129,
+      "share_pct": 27.4
+    },
+    {
+      "lag_bucket": "3-5 years",
+      "total_titles": 1001,
+      "share_pct": 12.9
+    },
+    {
+      "lag_bucket": "6-10 years",
+      "total_titles": 804,
+      "share_pct": 10.4
+    },
+    {
+      "lag_bucket": "11+ years (Back catalog)",
+      "total_titles": 1006,
+      "share_pct": 13.0
+    }
+  ],
+  "movie_runtime": [
+    {
+      "runtime_band": "< 60 min",
+      "movies": 420,
+      "share_pct": 7.8
+    },
+    {
+      "runtime_band": "60-89 min",
+      "movies": 1233,
+      "share_pct": 22.9
+    },
+    {
+      "runtime_band": "90-119 min",
+      "movies": 2666,
+      "share_pct": 49.6
+    },
+    {
+      "runtime_band": "120-149 min",
+      "movies": 815,
+      "share_pct": 15.2
+    },
+    {
+      "runtime_band": "150+ min",
+      "movies": 243,
+      "share_pct": 4.5
+    }
+  ],
+  "tv_seasons": [
+    {
+      "seasons_band": "1 Season",
+      "tv_shows": 1608,
+      "share_pct": 66.7
+    },
+    {
+      "seasons_band": "2 Seasons",
+      "tv_shows": 382,
+      "share_pct": 15.9
+    },
+    {
+      "seasons_band": "3 Seasons",
+      "tv_shows": 184,
+      "share_pct": 7.6
+    },
+    {
+      "seasons_band": "4+ Seasons",
+      "tv_shows": 236,
+      "share_pct": 9.8
+    }
+  ],
+  "by_month": [
+    {
+      "month_added": 1,
+      "titles_added": 757
+    },
+    {
+      "month_added": 2,
+      "titles_added": 472
+    },
+    {
+      "month_added": 3,
+      "titles_added": 669
+    },
+    {
+      "month_added": 4,
+      "titles_added": 601
+    },
+    {
+      "month_added": 5,
+      "titles_added": 543
+    },
+    {
+      "month_added": 6,
+      "titles_added": 542
+    },
+    {
+      "month_added": 7,
+      "titles_added": 600
+    },
+    {
+      "month_added": 8,
+      "titles_added": 618
+    },
+    {
+      "month_added": 9,
+      "titles_added": 619
+    },
+    {
+      "month_added": 10,
+      "titles_added": 785
+    },
+    {
+      "month_added": 11,
+      "titles_added": 738
+    },
+    {
+      "month_added": 12,
+      "titles_added": 833
+    }
+  ],
+  "data_quality": {
+    "total_titles": 7787,
+    "missing_director": 2389,
+    "missing_date_added": 10,
+    "titles_with_country": 7280,
+    "genre_links": 17071,
+    "country_links": 9063
+  }
+}
