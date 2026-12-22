@@ -29,9 +29,9 @@ Browse all six projects from [index.html](index.html).
 
 | Project | Dataset Scope | Key Finding | Dashboard |
 |---|---|---|---|
-| **Retail Sales 2023** | 1,000 transactions (Beauty, Clothing, Electronics) | Premium items are ~40% of sales but **88.4%** of revenue; 4-item baskets drive **41%** of sales | [View dashboard](dashboards/retail_dashboard.html) |
-| **Medical Insurance Cost Analysis** | 1,338 insured records, 7 features | Smokers are 20.5% of people but **49.5%** of total charges (~3.8× non-smokers) | [View dashboard](dashboards/insurance_dashboard.html) |
-| **India Air Quality (1987–2015)** | 435,742 readings across 304 locations | SO2 fell **68%** (1995–2015), while PM10 stays ~**1.7×** India's annual limit of 60 µg/m³ | [View dashboard](dashboards/air_quality_dashboard.html) |
+| **Retail Sales 2023** | 1,000 transactions (Beauty, Clothing, Electronics) | Premium items are ~40% of sales but **88.4%** of revenue; 4-item baskets drive **41%** of sales | [Dashboard](dashboards/retail_dashboard.html) · [README](projects/04_retail_sales_2023/README.md) |
+| **Medical Insurance Cost Analysis** | 1,338 insured records, 7 features | Smokers are 20.5% of people but **49.5%** of total charges (~3.8× non-smokers) | [Dashboard](dashboards/insurance_dashboard.html) · [README](projects/05_medical_insurance_costs/README.md) |
+| **India Air Quality (1987–2015)** | 435,742 readings across 304 locations | SO2 fell **68%** (1995–2015), while PM10 stays ~**1.7×** India's annual limit of 60 µg/m³ | [Dashboard](dashboards/air_quality_dashboard.html) · [README](projects/06_india_air_quality/README.md) |
 
 ---
 
@@ -41,8 +41,9 @@ Browse all six projects from [index.html](index.html).
 .
 ├── .gitignore
 ├── index.html                                    # Portfolio hub linking all 6 dashboards
-├── README.md
+├── README.md                                     # Portfolio overview (this file)
 ├── dashboards/
+│   ├── README.md                                 # Guide to all 6 HTML dashboards
 │   ├── telco_churn_dashboard.html                # Python + SQL (Kaggle)
 │   ├── netflix_catalog_dashboard.html            # Python + SQL (Kaggle)
 │   ├── superstore_excel_sql_dashboard.html       # Excel + SQL (Kaggle)
@@ -62,12 +63,18 @@ Browse all six projects from [index.html](index.html).
     │   ├── queries.sql                           # 9 analytical SQL queries (JOINs, LAG YoY)
     │   ├── summary.json                          # Verified SQL outputs
     │   └── README.md
-    └── 03_superstore_excel_sql/
-        ├── build_excel_and_sql.py                # Builds SQLite DB + Excel dashboard workbook
-        ├── schema.sql                            # Normalized schema (customers, products, order_items)
-        ├── queries.sql                           # 9 analytical SQL queries (margins, discounts, YoY)
-        ├── superstore_dashboard.xlsx             # Live Excel workbook (formulas, charts, Pivot-ready)
-        ├── summary.json                          # Verified SQL outputs
+    ├── 03_superstore_excel_sql/
+    │   ├── build_excel_and_sql.py                # Builds SQLite DB + Excel dashboard workbook
+    │   ├── schema.sql                            # Normalized schema (customers, products, order_items)
+    │   ├── queries.sql                           # 9 analytical SQL queries (margins, discounts, YoY)
+    │   ├── superstore_dashboard.xlsx             # Live Excel workbook (formulas, charts, Pivot-ready)
+    │   ├── summary.json                          # Verified SQL outputs
+    │   └── README.md
+    ├── 04_retail_sales_2023/
+    │   └── README.md
+    ├── 05_medical_insurance_costs/
+    │   └── README.md
+    └── 06_india_air_quality/
         └── README.md
 ```
 
@@ -115,15 +122,15 @@ Browse all six projects from [index.html](index.html).
 ## Exploratory Story Dashboards
 
 ### 4. Retail Sales 2023: Where the Money Really Comes From
-[`dashboards/retail_dashboard.html`](dashboards/retail_dashboard.html)
+[`dashboards/retail_dashboard.html`](dashboards/retail_dashboard.html) · [`projects/04_retail_sales_2023/README.md`](projects/04_retail_sales_2023/README.md)
 - 1,000 synthetic transactions ($456K revenue, $456 AOV). Premium items (~40% of transactions) generate **88.4%** of revenue ($403K). 4-item baskets drive 41% ($186K). May ($53K) and Saturday ($79K) peak.
 
 ### 5. Medical Insurance Costs: What Really Drives the Bill
-[`dashboards/insurance_dashboard.html`](dashboards/insurance_dashboard.html)
+[`dashboards/insurance_dashboard.html`](dashboards/insurance_dashboard.html) · [`projects/05_medical_insurance_costs/README.md`](projects/05_medical_insurance_costs/README.md)
 - 1,338 records ($17.8M total charges, $13.3K mean vs. $9.4K median). Smokers are **20.5%** of people but **49.5%** of charges ($32.1K vs. $8.4K avg); obese smokers average **$41.7K**.
 
 ### 6. India Air Quality (1987–2015): Cleaner Gases, Stubborn Dust
-[`dashboards/air_quality_dashboard.html`](dashboards/air_quality_dashboard.html)
+[`dashboards/air_quality_dashboard.html`](dashboards/air_quality_dashboard.html) · [`projects/06_india_air_quality/README.md`](projects/06_india_air_quality/README.md)
 - 435,742 readings across 304 monitoring locations. SO2 fell **68%** (26.0 → 8.4 µg/m³), NO2 stayed flat (23.6 µg/m³ in 2015), and PM10 remains **100.9 µg/m³** (~1.7× India's annual limit of 60).
 
 ---
