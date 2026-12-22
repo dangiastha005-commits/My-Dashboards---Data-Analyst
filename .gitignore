@@ -1,0 +1,5 @@
+# Raw datasets are not committed (size and licensing)
+*.csv
+*.zip
+data/
+.DS_Store

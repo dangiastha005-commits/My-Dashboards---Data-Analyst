@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retail Sales 2023: Where the Money Really Comes From</title>
+<meta name="claude:search" content="A one-page story dashboard of a year of retail sales across beauty, clothing and electronics. It shows monthly revenue swings, the split between premium and low-priced items, age and category patterns, and busiest weekdays, then closes with business impact. Similar to a sales performance report.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--surf:#fff;--ink:#14232e;--mute:#5b6b76;--line:#d9e1e6;--teal:#0f6e6e;--amber:#c98500;--soft:#cfe3e3;--lo:#9fb0ba;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--surf:#17252e;--ink:#e8eef2;--mute:#9db0bb;--line:#2b3d48;--teal:#4cc2c2;--amber:#f0b429;--soft:#1f4348;--lo:#5d7280;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a21;--surf:#17252e;--ink:#e8eef2;--mute:#9db0bb;--line:#2b3d48;--teal:#4cc2c2;--amber:#f0b429;--soft:#1f4348;--lo:#5d7280;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:1.15rem;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:1.7rem;font-weight:800;color:var(--teal)}
+.kpi span{font-size:.85rem;color:var(--mute)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:20px;margin:18px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card .cap{color:var(--mute);font-size:.92rem;margin:0 0 14px}
+.scroll{overflow-x:auto}
+svg text{fill:var(--mute);font:600 11px Manrope,system-ui,sans-serif}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+.row>span:first-child{width:128px;flex:none;color:var(--mute)}
+.bar{flex:1;display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{font-size:.85rem;color:var(--mute);margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9rem}
+th,td{padding:9px 8px;text-align:center}
+th{color:var(--mute);font-weight:600}
+td.h{border-radius:6px;font-weight:600}
+td:first-child,th:first-child{text-align:left;color:var(--mute);font-weight:600}
+.ins{display:grid;gap:14px;margin-top:16px}
+.ins div{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:16px 18px}
+.ins b{display:block;margin-bottom:4px}
+.ins p{margin:0;color:var(--mute)}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.imp div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px}
+.imp b{font-size:1.8rem;font-weight:800;color:var(--teal);display:block}
+.imp p{margin:6px 0 0;font-size:.93rem;color:var(--mute)}
+.note{font-size:.82rem;color:var(--mute);margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro">
+<h1>Retail Sales 2023: where the money really comes from</h1>
+<p class="lead">A year of store transactions across Beauty, Clothing and Electronics, read as one story instead of a pile of charts.</p>
+<p>The data is a synthetic (simulated) retail dataset with Transaction ID, Date, Customer ID, Gender, Age, Product Category, Quantity, Price per Unit and Total Amount. It is built for exploration, so the patterns below are the kind of questions a real retailer would ask, not claims about a real store.</p>
+<div class="kpis">
+<div class="kpi"><b>$456K</b><span>Total revenue</span></div>
+<div class="kpi"><b>1,000</b><span>Transactions</span></div>
+<div class="kpi"><b>$456</b><span>Average order</span></div>
+<div class="kpi"><b>1,000</b><span>Unique customers</span></div>
+</div>
+</section>
+
+<section id="problem">
+<h2>The business problem</h2>
+<p>On the surface this business looks perfectly balanced. The three categories earn almost the same, men and women spend almost the same, and every age group buys. That is comfortable, but it hides the question that matters: <strong>if nothing stands out, where do we push to grow?</strong></p>
+<p>Underneath, three things are shaky: revenue swings by more than 2x from month to month, a small share of sales carries almost all the money, and not one customer came back to buy a second time.</p>
+</section>
+
+<section id="goal">
+<h2>The dashboard’s goal</h2>
+<p>Show leaders, in about two minutes, which sales actually drive revenue, when demand rises and falls, and who is buying what, so the next marketing and stocking decisions go where the money is.</p>
+</section>
+
+<section id="visuals">
+<h2>Key visuals</h2>
+<p>Four views tell the story. Each one answers a single question.</p>
+
+<div class="card">
+<h3>When do we earn?</h3>
+<p class="cap">Monthly revenue, 2023. May peaks, September drops to less than half of it.</p>
+<div class="scroll"><svg id="m" viewBox="0 0 640 220" width="100%" role="img" aria-label="Monthly revenue bar chart"></svg></div>
+</div>
+
+<div class="card">
+<h3>Which sales matter?</h3>
+<p class="cap">Share of transactions compared with share of revenue, by price level.</p>
+<div class="row"><span>Transactions</span><div class="bar"><i style="width:39.6%;background:var(--teal)"></i><i style="width:60.4%;background:var(--lo)"></i></div></div>
+<div class="row"><span>Revenue</span><div class="bar"><i style="width:88.4%;background:var(--teal)"></i><i style="width:11.6%;background:var(--lo)"></i></div></div>
+<div class="legend"><span style="color:var(--teal)">&#9632;</span> Premium items (priced 300 or 500) &nbsp; <span style="color:var(--lo)">&#9632;</span> Low-priced items (25 to 50)</div>
+</div>
+
+<div class="card">
+<h3>Does basket size matter?</h3>
+<p class="cap">Revenue by items per transaction, in thousands. Each size is about a quarter of all sales, yet 4 items earns four times what 1 item does.</p>
+<div class="row"><span>1 item</span><div class="bar" style="background:none"><i style="width:24%;background:var(--lo);border-radius:5px"></i></div><span>45K</span></div>
+<div class="row"><span>2 items</span><div class="bar" style="background:none"><i style="width:43%;background:var(--teal);border-radius:5px"></i></div><span>81K</span></div>
+<div class="row"><span>3 items</span><div class="bar" style="background:none"><i style="width:76%;background:var(--teal);border-radius:5px"></i></div><span>144K</span></div>
+<div class="row"><span>4 items</span><div class="bar" style="background:none"><i style="width:98%;background:var(--amber);border-radius:5px"></i></div><span>186K</span></div>
+</div>
+
+<div class="card">
+<h3>Who buys what?</h3>
+<p class="cap">Revenue (in thousands) by age group and category. The strongest category in each row is in bold.</p>
+<div class="scroll"><table id="t"></table></div>
+</div>
+
+<div class="card">
+<h3>Which days are busiest?</h3>
+<p class="cap">Revenue by day of the week, in thousands.</p>
+<div id="d"></div>
+</div>
+</section>
+
+<section id="insights">
+<h2>Insights</h2>
+<div class="ins">
+<div><b>Premium items are 40% of sales but 88% of revenue.</b><p>The 396 sales of items priced 300 or 500 bring in $403K. The other 604 sales bring in just $53K.</p></div>
+<div><b>Price per unit, not who the customer is, decides the bill.</b><p>Price per unit tracks order value closely (correlation 0.85), while age barely does (-0.06). Men and women also spend almost the same, and every category sells all five price levels in similar numbers, so no category is “the premium one.”</p></div>
+<div><b>Bigger baskets pay off.</b><p>Orders of 4 items bring in $186K, 41% of revenue, against $45K for single-item orders, even though both are about a quarter of transactions.</p></div>
+<div><b>Every customer appears only once.</b><p>1,000 transactions came from 1,000 customers. In this simulated data that is likely by design, but for a real store, repeat buying would be the first thing to measure.</p></div>
+<div><b>The year has two strong quarters.</b><p>Quarter 2 ($124K) and Quarter 4 ($126K) lead. Quarter 3 is the weakest at $96K.</p></div>
+<div><b>Demand is seasonal and uneven.</b><p>May ($53K) and October ($47K) lead the year. September ($24K) and March ($29K) are the weakest months.</p></div>
+<div><b>Each age group has its own favorite.</b><p>25 to 34 year-olds spend most on Clothing ($42K), 55 and over lean to Electronics ($38K), and 45 to 54 favor Beauty ($36K). The 18 to 24 group spends the least overall ($75K).</p></div>
+<div><b>Saturday is the best day, Thursday the slowest.</b><p>Saturday brings in $79K against $54K on Thursday, almost 50% more.</p></div>
+</div>
+</section>
+
+<section id="impact">
+<h2>Business impact</h2>
+<p>Illustrative estimates from this year’s numbers, not forecasts.</p>
+<div class="imp">
+<div><b>+$56K</b><p>If just 60 of the 604 low-priced buyers were moved up to a premium item, revenue would rise about 12%.</p></div>
+<div><b>+$46K</b><p>If only 1 in 10 customers returned for one more average-sized order, revenue would rise about 10%.</p></div>
+<div><b>Smoother year</b><p>Targeted campaigns for September and March, and stronger weekend offers, can lift the weakest points of the calendar.</p></div>
+</div>
+<p style="margin-top:20px"><strong>Recommended focus:</strong> lead with premium products, build a way to bring customers back, and tailor each category’s promotions to the age group that already loves it.</p>
+<p class="note">Synthetic dataset. Based on 1,000 transactions from 1 Jan 2023 to 1 Jan 2024. The single transaction on 1 Jan 2024 is left out of the monthly chart. Currency is shown as $ for readability; the file does not state one.</p>
+</section>
+
+</main>
+<script>
+(function(){
+var M=[["Jan",35.45],["Feb",44.06],["Mar",28.99],["Apr",33.87],["May",53.15],["Jun",36.72],["Jul",35.47],["Aug",36.96],["Sep",23.62],["Oct",46.58],["Nov",34.92],["Dec",44.69]];
+var s='',w=640,h=220,bw=34,gap=18.7;
+M.forEach(function(d,i){var x=20+i*(bw+gap)*0.98,bh=d[1]/55*160,y=190-bh;
+var c=d[1]>50?'var(--amber)':(d[1]<25?'var(--lo)':'var(--teal)');
+s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+c+'"/>';
+s+='<text x="'+(x+bw/2)+'" y="'+(y-5)+'" text-anchor="middle">'+Math.round(d[1])+'K</text>';
+s+='<text x="'+(x+bw/2)+'" y="208" text-anchor="middle">'+d[0]+'</text>';});
+document.getElementById('m').innerHTML=s;
+var A=[["18-24",[28.9,22.2,23.6]],["25-34",[28.5,41.6,26.9]],["35-44",[29.5,30.9,36.5]],["45-54",[36.0,29.5,31.7]],["55+",[20.7,31.3,38.2]]];
+var t='<tr><th>Age</th><th>Beauty</th><th>Clothing</th><th>Electronics</th></tr>';
+A.forEach(function(r){var mx=Math.max.apply(null,r[1]);t+='<tr><td>'+r[0]+'</td>';
+r[1].forEach(function(v){var a=.12+.5*(v-20)/22;t+='<td class="h" style="background:color-mix(in srgb,var(--teal) '+Math.round(a*100)+'%,transparent);'+(v===mx?'font-weight:800':'font-weight:400')+'">'+v.toFixed(1)+'</td>';});t+='</tr>';});
+document.getElementById('t').innerHTML=t;
+var D=[["Monday",70.3],["Tuesday",69.4],["Wednesday",58.8],["Thursday",53.8],["Friday",66.3],["Saturday",78.8],["Sunday",58.6]],o='';
+D.forEach(function(d){var c=d[1]>78?'var(--amber)':(d[1]<55?'var(--lo)':'var(--teal)');
+o+='<div class="row"><span>'+d[0]+'</span><div class="bar" style="background:none"><i style="width:'+d[1]/80*100+'%;background:'+c+';border-radius:5px"></i></div><span style="width:44px;text-align:right;color:var(--ink)">'+Math.round(d[1])+'K</span></div>';});
+document.getElementById('d').innerHTML=o;
+})();
+</script>
+</body>
+</html>

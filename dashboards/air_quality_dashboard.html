@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>India Air Quality 1987–2015: Cleaner Gases, Stubborn Dust</title>
+<meta name="claude:search" content="A one-page story dashboard on India's air pollution monitoring data from 1987 to 2015. It shows falling sulphur dioxide, flat nitrogen dioxide, persistently high fine dust (PM10), the worst states and the winter spike, then the impact for policy. Similar to an air quality trend report.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f5f3;--surf:#fff;--ink:#16292a;--mute:#566b6a;--line:#d6e2de;--a:#1f7a5c;--b:#c46f00;--lo:#9fb7b0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1c;--surf:#162a2b;--ink:#e6f0ee;--mute:#9db5b1;--line:#27403f;--a:#4fcf9f;--b:#f0a030;--lo:#58736e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b1c;--surf:#162a2b;--ink:#e6f0ee;--mute:#9db5b1;--line:#27403f;--a:#4fcf9f;--b:#f0a030;--lo:#58736e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:800;margin:0 0 10px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:1.15rem;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:1.7rem;font-weight:800;color:var(--a)}
+.kpi span{font-size:.85rem;color:var(--mute)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:20px;margin:18px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card .cap{color:var(--mute);font-size:.92rem;margin:0 0 14px}
+.scroll{overflow-x:auto}
+svg text{fill:var(--mute);font:600 11px Manrope,system-ui,sans-serif}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.9rem}
+.row>span:first-child{width:110px;flex:none;color:var(--mute)}
+.bar{flex:1;position:relative;height:24px}
+.bar i{display:block;height:100%;border-radius:5px}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
+.legend{font-size:.85rem;color:var(--mute);margin-top:8px}
+.ins{display:grid;gap:14px;margin-top:16px}
+.ins div{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--b);border-radius:10px;padding:16px 18px}
+.ins b{display:block;margin-bottom:4px}
+.ins p{margin:0;color:var(--mute)}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.imp div{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px}
+.imp b{font-size:1.8rem;font-weight:800;color:var(--a);display:block}
+.imp p{margin:6px 0 0;font-size:.93rem;color:var(--mute)}
+.note{font-size:.82rem;color:var(--mute);margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro">
+<h1>India’s air, 1987 to 2015: cleaner gases, stubborn dust</h1>
+<p class="lead">Nearly 436,000 pollution readings from 304 locations in 34 states and territories, followed over almost three decades.</p>
+<div class="kpis">
+<div class="kpi"><b>435,742</b><span>Readings</span></div>
+<div class="kpi"><b>304</b><span>Monitoring locations</span></div>
+<div class="kpi"><b>29</b><span>Years (1987–2015)</span></div>
+<div class="kpi"><b>3</b><span>Pollutants tracked</span></div>
+</div>
+<p style="margin-top:18px">The three pollutants are sulphur dioxide (SO2), nitrogen dioxide (NO2) and fine dust, measured as PM10 (shown as RSPM in the file). All values are in µg/m³.</p>
+</section>
+
+<section id="problem">
+<h2>The business problem</h2>
+<p>Air pollution harms health and costs cities and industry dearly, but the monitoring data is huge and uneven. Regulators and city leaders need a plain answer to three questions: <strong>what has improved, what has not, and where and when is air worst?</strong> Without that, effort goes to the wrong pollutant, place or season.</p>
+</section>
+
+<section id="goal">
+<h2>The dashboard’s goal</h2>
+<p>Turn nearly three decades of readings into one clear story, so decision makers can see which pollutant still needs action, which states to focus on first, and which months demand extra measures.</p>
+</section>
+
+<section id="visuals">
+<h2>Key visuals</h2>
+
+<div class="card">
+<h3>What got better?</h3>
+<p class="cap">Average SO2 and NO2 by year. SO2 fell sharply, while NO2 stayed roughly where it was.</p>
+<div class="scroll"><svg id="l" viewBox="0 0 640 230" width="100%" role="img" aria-label="Yearly SO2 and NO2 line chart"></svg></div>
+<div class="legend"><span style="color:var(--b)">&#9632;</span> NO2 &nbsp; <span style="color:var(--a)">&#9632;</span> SO2</div>
+</div>
+
+<div class="card">
+<h3>What did not?</h3>
+<p class="cap">Average fine dust (PM10) by year. The black line marks India’s annual limit of 60.</p>
+<div class="scroll"><svg id="p" viewBox="0 0 640 230" width="100%" role="img" aria-label="Yearly PM10 bars with limit line"></svg></div>
+</div>
+
+<div class="card">
+<h3>Where is it worst?</h3>
+<p class="cap">Average fine dust (PM10) in the eight most affected states. The black line is the limit of 60.</p>
+<div id="s"></div>
+</div>
+
+<div class="card">
+<h3>When is it worst?</h3>
+<p class="cap">Average fine dust (PM10) by month, 2010 to 2015. Winter is far dirtier than the monsoon.</p>
+<div class="scroll"><svg id="m" viewBox="0 0 640 220" width="100%" role="img" aria-label="Monthly PM10 bars"></svg></div>
+</div>
+</section>
+
+<section id="insights">
+<h2>Insights</h2>
+<div class="ins">
+<div><b>Sulphur dioxide has dropped by about two thirds.</b><p>The average fell from 26.0 in 1995 to 8.4 in 2015, a decline of 68%.</p></div>
+<div><b>Nitrogen dioxide has barely moved.</b><p>It was 30.6 in 1987 and 23.6 in 2015. Since 2000 it has stayed in a narrow band between about 22 and 29.</p></div>
+<div><b>Fine dust is still well above the limit.</b><p>PM10 averaged 100.9 in 2015, about 1.7 times India’s annual limit of 60. It was 121.2 in 2004, so progress has been slow.</p></div>
+<div><b>Delhi, Uttar Pradesh and Punjab lead the dust problem.</b><p>Delhi averages 196.6, followed by Uttar Pradesh at 177.0 and Punjab at 173.5. Delhi’s NO2 is also high, at 53.5.</p></div>
+<div><b>Winter air is about 40% dirtier than monsoon air.</b><p>December PM10 averages 123.1 against 86.9 in August.</p></div>
+</div>
+</section>
+
+<section id="impact">
+<h2>Business impact</h2>
+<p>What this means for policy and planning, using these averages.</p>
+<div class="imp">
+<div><b>41%</b><p>cut in national average PM10 (100.9 to 60) needed to meet the limit. Fine dust is the priority pollutant.</p></div>
+<div><b>70%</b><p>cut needed in Delhi (196.6 to 60). Delhi, Uttar Pradesh and Punjab are where action pays off most.</p></div>
+<div><b>Winter first</b><p>Concentrating dust controls on the cold months targets the period when readings run about 40% higher.</p></div>
+</div>
+<p style="margin-top:20px"><strong>Recommended focus:</strong> keep the SO2 gains, shift effort to fine dust and NO2 (traffic and combustion), start with the three worst states, and plan seasonal action for winter.</p>
+<p class="note">Important caveats: the monitoring network grew from about 300 readings a year in 1987 to nearly 49,000 in 2015, so long-term trends partly reflect where stations were placed. PM10 has been measured only since 2003, and PM2.5 is missing in about 98% of rows, so it is left out. Records with no valid date were dropped. Limit values are annual national standards as commonly cited; check the current official figures before using them for compliance.</p>
+</section>
+
+</main>
+<script>
+(function(){
+var Y=[],S=[21.8,22.1,18.7,17.7,17.6,17.7,22.0,22.5,26.0,20.6,21.3,20.0,20.3,16.9,15.3,13.2,6.6,11.5,12.8,11.3,11.7,11.3,10.7,10.1,11.2,10.9,9.2,9.1,8.4],
+N=[30.6,30.6,29.2,25.7,26.0,30.7,30.2,31.8,33.1,26.5,28.1,27.3,28.4,29.0,28.7,27.1,21.5,28.0,28.5,26.6,26.5,27.7,26.0,26.8,28.2,24.8,22.2,24.4,23.6];
+function line(v,c){var p=v.map(function(y,i){return (40+i*(580/28)).toFixed(1)+','+(190-y/40*160).toFixed(1)}).join(' ');return '<polyline fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round" points="'+p+'"/>';}
+var s='';[0,10,20,30,40].forEach(function(v){var y=190-v/40*160;s+='<line x1="34" x2="630" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+v+'</text>';});
+[1987,1995,2003,2009,2015].forEach(function(yr){s+='<text x="'+(40+(yr-1987)*(580/28))+'" y="212" text-anchor="middle">'+yr+'</text>';});
+document.getElementById('l').innerHTML=s+line(N,'var(--b)')+line(S,'var(--a)');
+var P=[121.2,111.5,109.4,104.6,112.9,114.3,110.6,115.8,110.0,107.5,103.3,100.9],q='';
+[0,60,120].forEach(function(v){var y=190-v/130*160;q+='<line x1="34" x2="630" y1="'+y+'" y2="'+y+'" stroke="'+(v==60?'var(--ink)':'var(--line)')+'" stroke-width="'+(v==60?2:1)+'"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+v+'</text>';});
+P.forEach(function(v,i){var x=44+i*49,h=v/130*160;q+='<rect x="'+x+'" y="'+(190-h)+'" width="34" height="'+h+'" rx="4" fill="var(--b)"/><text x="'+(x+17)+'" y="'+(190-h-5)+'" text-anchor="middle">'+Math.round(v)+'</text><text x="'+(x+17)+'" y="208" text-anchor="middle">'+(2004+i)+'</text>';});
+document.getElementById('p').innerHTML=q;
+var T=[["Delhi",196.6],["Uttar Pradesh",177.0],["Punjab",173.5],["Jharkhand",168.5],["Haryana",149.9],["Uttarakhand",149.0],["Rajasthan",142.0],["Chhattisgarh",126.5]],o='';
+T.forEach(function(d){o+='<div class="row"><span>'+d[0]+'</span><div class="bar"><i style="width:'+d[1]/200*100+'%;background:var(--b)"></i><u style="left:30%"></u></div><span style="width:44px;text-align:right;color:var(--ink)">'+Math.round(d[1])+'</span></div>';});
+document.getElementById('s').innerHTML=o;
+var M=[120.4,115.2,114.3,110.9,112.0,98.5,90.0,86.9,93.1,106.2,117.6,123.1],L="JFMAMJJASOND",z='';
+M.forEach(function(v,i){var x=24+i*50,h=v/130*160,c=v>118?'var(--b)':(v<95?'var(--a)':'var(--lo)');z+='<rect x="'+x+'" y="'+(190-h)+'" width="36" height="'+h+'" rx="4" fill="'+c+'"/><text x="'+(x+18)+'" y="'+(190-h-5)+'" text-anchor="middle">'+Math.round(v)+'</text><text x="'+(x+18)+'" y="208" text-anchor="middle">'+L[i]+'</text>';});
+document.getElementById('m').innerHTML=z;
+})();
+</script>
+</body>
+</html>
